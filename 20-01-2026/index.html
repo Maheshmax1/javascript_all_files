@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            .primary {
+                background-color: cornflowerblue;
+                color: wheat;
+                padding: 10px;
+                border: 1px solid white;
+            }
+
+            #myBox {
+                width: 300px;
+                height: 150px;
+                border-radius: 8px;
+                border: 3px solid green;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- input box -->
+        <input type="text" id="name" placeholder="enter the name" />
+        <br />
+        <br />
+        <!-- button -->
+        <button id="primary">Submit</button>
+        <br />
+        <br />
+        <!-- box -->
+        <div id="myBox"></div>
+    </body>
+    <script>
+        //  declaring one variable
+        // for input box
+        var myInputBox = document.getElementById('name');
+        console.log(myInputBox);
+
+        // button click -> your button is clicked
+        var myButton = document.getElementById('primary');
+        console.log(myButton);
+
+        myButton.addEventListener('click', function(){
+            console.log('button is clicked');
+        });
+
+        // console.log("hello world ")
+        // let timer=1
+
+        // setInterval(() =>{
+        //     timer++;
+        //     console.log("the current value of x is", timer)
+        // },1000)
+        // console.log("hello world ")
+        // let timer=10
+
+        // setInterval(() =>{
+        //     timer= timer -5;
+        //     console.log("the current value of x is", timer)
+        // },1000)
+        // var examInstruction ="Time is over";
+        // var timer = 5000;
+        // setTimeout(()=>{
+        //     console.log(examInstruction)
+        // },timer)
+        // var wishes="happy death day"
+        // var countDown=10;
+        // vartimer =1
+        // let birthday = setInterval(()=>{
+        //     console.log(countDown)
+        //     countDown=countDown-1
+        //     if (countDown==0){
+        //         console.log(wishes)
+        //         clearInterval(birthday)
+        //     }
+           
+        // },100)
+
+        
+    </script>
+</html>

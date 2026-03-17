@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Practice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .primary {
+            background-color: cornflowerblue;
+            color: wheat;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+
+        .danger {
+            background-color: crimson;
+            color: white;
+        }
+
+        #myBox {
+            width: 300px;
+            height: 150px;
+            border-radius: 8px;
+            border: 3px solid green;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 18px;
+            transition: all 0.4s ease;
+        }
+
+        .highlight {
+            background-color: lightgreen;
+            border-color: darkgreen;
+        }
+
+        .shake {
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- input box -->
+    <input type="text" id="name" placeholder="Enter the name" />
+
+    <br /><br />
+
+    <!-- buttons -->
+    <button class="primary" id="showBtn">Show Name</button>
+    <button class="primary" id="colorBtn">Change Color</button>
+    <button class="primary" id="toggleBtn">Toggle Style</button>
+    <button class="primary danger" id="clearBtn">Clear</button>
+
+    <!-- box -->
+    <div id="myBox">Your text will appear here</div>
+    
+
+    <script>
+        // Selecting elements
+        var myInputBox = document.getElementById('name');
+        var myBox = document.getElementById('myBox');
+
+        var showBtn = document.getElementById('showBtn');
+        var colorBtn = document.getElementById('colorBtn');
+        var toggleBtn = document.getElementById('toggleBtn');
+        var clearBtn = document.getElementById('clearBtn');
+
+
+        // 1️⃣ Show input text inside box
+        showBtn.addEventListener('click', function () {
+            if (myInputBox.value === "") {
+                alert("Please enter a name!");
+                myBox.classList.add("shake");
+                setTimeout(() => myBox.classList.remove("shake"), 300);
+            } else {
+                myBox.textContent = "Hello, " + myInputBox.value + " 👋";
+            }
+        });
+
+        // 2️⃣ Change box color randomly
+        colorBtn.addEventListener('click', function () {
+            var colors = ["lightblue", "lightpink", "lightyellow", "lavender"];
+            var randomColor = colors[Math.floor(Math.random() * colors.length)];
+            myBox.style.backgroundColor = randomColor;
+        });
+
+        // 3️⃣ Toggle CSS class
+        toggleBtn.addEventListener('click', function () {
+            myBox.classList.toggle("highlight");
+        });
+
+        // 4️⃣ Clear everything
+        clearBtn.addEventListener('click', function () {
+            myInputBox.value = "";
+            myBox.textContent = "";
+            myBox.style.backgroundColor = "";
+            myBox.classList.remove("highlight");
+        });
+    </script>
+
+</body>
+</html>

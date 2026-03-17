@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        body{
+            margin-top: 200px;
+            text-align: center;
+            
+                        
+            
+        }
+      .primary {
+        background-color: cornflowerblue;
+        color: wheat;
+        padding: 10px;
+        border: 1px solid white;
+
+      }
+
+      #myBox {
+        width: 300px;
+        height: 150px;
+        border-radius: 8px;
+        border: 3px solid green;
+        margin-left: 40%;
+      }
+      
+    </style>
+
+    
+  </head>
+  <body>
+    <!-- <label for="name">word count</label><br><br> -->
+    <input type="text" id="name" name="name" placeholder="enter the name" />
+        <br />
+        <br />
+        <!-- button -->
+        <button id="primary">Submit</button>
+        <br />
+        <br />
+        <!-- box -->
+        <div id="myBox" class="hi">.</div>
+
+  </body>
+  <script>
+        //  declaring one variable
+        // for input box
+        var myInputBox = document.getElementById('name');
+        // button click -> your button is clicked
+        var myButton = document.getElementById('primary');
+
+        // bax shows the count of the words
+        var Box = document.getElementById('myBox');
+        // myButton.addEventListener('click', function () {
+        // let typedContent = myInputBox.value.trim();    
+        // const count = typedContent.split(/\s+/).length
+        // Box.innerText = count
+
+        
+        //     ;
+        // });
+        
+        myButton.addEventListener("click",()=>{
+            let text = myInputBox.value
+            let words = text.split(" ")
+            let count= words.length
+            Box.innerHTML = count
+        });
+        
+
+    </script>
+
+
+</html>

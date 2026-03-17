@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .mainBox{
+            margin-top: 10%;
+            margin-left: 45%;
+            display: flex;
+            gap: 30px;
+        }
+        .box{
+            width: 50px;
+            height: 50px;
+            background-color: blue;
+            color: azure;
+            border-radius: 8px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .reset{
+            width: 100px;
+            height: 50px;
+            background-color: blue;
+            border-radius: 8px;
+            color: azure;
+            margin-left: 45%;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div >
+        <h1 id="finalResult">0</h1>
+
+    </div>
+
+    <div class="mainBox">
+        
+        <button class="box" id="add">+</button>
+        <button class="box" id="decrease">-</button>
+
+    
+    
+        <label for="number">Increment/ Decrement by:</label>
+        <input type="text" id="stepperFunction">
+    
+    </div>
+    <button class="reset"> Reset</button>
+
+</body>
+<script src="./script.js"></script>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LocalStorage Methods Demo</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f6ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 420px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #4a7bff;
+      color: white;
+    }
+
+    button:hover {
+      background: #2f5fe0;
+    }
+
+    #output {
+      background: #f1f1f1;
+      padding: 10px;
+      border-radius: 6px;
+      min-height: 60px;
+      font-size: 14px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>LocalStorage Methods</h2>
+
+  <input type="text" id="keyInput" placeholder="Enter Key">
+  <input type="text" id="valueInput" placeholder="Enter Value / Object JSON">
+
+  <div class="btn-group">
+    <button onclick="saveData()">Save (setItem)</button>
+    <button onclick="showData()">Show (getItem)</button>
+    <button onclick="deleteData()">Delete (removeItem)</button>
+    <button onclick="clearAll()">Clear All</button>
+    <button onclick="storageInfo()">Storage Info</button>
+    <button onclick="storeObject()">Store Object</button>
+    <button onclick="readObject()">Read Object</button>
+  </div>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  const output = document.getElementById("output");
+
+  // setItem()
+  function saveData() {
+    const key = document.getElementById("keyInput").value;
+    const value = document.getElementById("valueInput").value;
+
+    localStorage.setItem(key, value);
+    output.innerHTML = `Saved → ${key} : ${value}`;
+  }
+
+  // getItem()
+  function showData() {
+    const key = document.getElementById("keyInput").value;
+    const data = localStorage.getItem(key);
+
+    output.innerHTML = data
+      ? `Value → ${data}`
+      : "No data found";
+  }
+
+  // removeItem()
+  function deleteData() {
+    const key = document.getElementById("keyInput").value;
+    localStorage.removeItem(key);
+
+    output.innerHTML = `Deleted → ${key}`;
+  }
+
+  // clear()
+  function clearAll() {
+    localStorage.clear();
+    output.innerHTML = "All storage cleared";
+  }
+
+  // key() + length
+  function storageInfo() {
+    let info = `Total Keys : ${localStorage.length} <br><br>`;
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      const value = localStorage.getItem(key);
+      info += `${i + 1}. ${key} : ${value} <br>`;
+    }
+
+    output.innerHTML = info;
+  }
+
+  // JSON.stringify()
+  function storeObject() {
+    const student = {
+      name: "Mahesh",
+      age: 20,
+      course: "Full Stack"
+    };
+
+    localStorage.setItem("student", JSON.stringify(student));
+    output.innerHTML = "Object Stored (student)";
+  }
+
+  // JSON.parse()
+  function readObject() {
+    const data = localStorage.getItem("student");
+
+    if (!data) {
+      output.innerHTML = "No object found";
+      return;
+    }
+
+    const obj = JSON.parse(data);
+
+    output.innerHTML = `
+      Name : ${obj.name} <br>
+      Age : ${obj.age} <br>
+      Course : ${obj.course}
+    `;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comma Separated Input</title>
+
+    <style>
+        .box {
+            border: 1px solid black;
+            padding: 8px;
+            margin: 5px 0;
+            width: fit-content;
+            display: flex;
+            flex-direction: column;
+            
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <label for="fname">Enter values (comma separated)</label><br><br>
+        <input type="text" id="fname" placeholder="a,b,c">
+        <button id="mybtn">Submit</button>
+    </div>
+
+    <div class="container">
+        <div class="root"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

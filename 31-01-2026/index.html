@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hackathon Form</title>
+
+  <style>
+    .box {
+      width: 500px;
+      border: 1px solid black;
+      padding: 20px;
+    }
+
+    table {
+      border-collapse:collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <form onsubmit="addData(event)">
+    <div class="box">
+
+      <label>Name</label><br />
+      <input type="text" id="fname" required /><br /><br />
+
+      <label>Email</label><br />
+      <input type="email" id="femail" required /><br /><br />
+
+      <label>College Name</label><br />
+      <input type="text" id="fclg" required /><br /><br />
+
+      <label>Gender</label><br />
+      <input type="radio" name="gender" value="Male" /> Male
+      <input type="radio" name="gender" value="Female" /> Female
+      <br /><br />
+
+      <label>Choice of Meal</label><br />
+      <input type="checkbox" name="meal" value="Morning" /> Morning
+      <input type="checkbox" name="meal" value="Afternoon" /> Afternoon
+      <input type="checkbox" name="meal" value="Evening" /> Evening
+      <br /><br />
+
+      <label>Veg or Non-Veg</label><br />
+      <input type="radio" name="food" value="Veg" /> Veg
+      <input type="radio" name="food" value="Non Veg" /> Non Veg
+      <br /><br />
+
+      <button type="submit">Submit</button>
+
+    </div>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>College</th>
+        <th>Gender</th>
+        <th>Meal</th>
+        <th>Food</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <!-- JS file linked -->
+  <script src="script.js"></script>
+
+</body>
+</html>

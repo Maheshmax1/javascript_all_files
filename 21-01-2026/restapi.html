@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const url =
+      "https://restcountries.com/v3.1/all?fields=name,capital,population,languages,region,area,continents,unMember";
+
+    fetch(url)
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+
+        // Display all the capitals of the countries
+        // console.log(
+        //   result.map((country) => {
+        //     let myCapital = country.myCapital;
+        //     return myCapital;
+        //   }),
+        // );
+        // filter the names
+
+        // Display all countries that are not UN members.
+        // console.log(
+        //   result.filter((country) => {
+        //     return country.unMember == false;
+        //   }),
+        // );
+        // Display the countries that are in Asia
+        // console.log(
+        //   result.filter((country) => {
+        //     return country.region == "Asia";
+        //   }),
+        // );
+        // // Display the countries that have population greater than 10 million
+        // console.log(
+        //   result.filter((country) => {
+        //     return country.population > 10*10000000;
+        //   }),
+        // );
+
+        // Display the countries official Names along with their capitals alone from the response
+        // console.log(
+        //   result.map((country) => {
+        //     return {
+        //       name: country.name.official,
+        //       capital: country.capital,
+        //     };
+        //   }),
+        // );
+
+        // // Find the Total Population of All Countries
+        // console.log(
+        //   result.reduce((total, country) => {
+        //     return total + country.name.population;
+        //   }, 0),
+        // );
+        console.log(
+            result.reduce((population,eachCountry)=>{
+                let currentPopulation = eachCountry.population
+                return population+currentPopulation
+
+            },0)
+        )
+       
+
+        // Count how many countries belong to each region
+        // console.log(
+        //   result.reduce((acc, country) => {
+        //     acc[country.region] = (acc[country.region] || 0) + 1;
+        //     return acc;
+        //   }, {}),
+        // );
+
+        // Display countries that have more than one capital
+        // console.log(
+        //   result.filter((country) => {
+        //     return country.capital && country.capital.length > 1;
+        //   }),
+        // );
+        console.log(
+            result.filter((eachCountry)=>{
+                let length = eachCountry.capital.length
+                return length >1
+            })
+        )
+
+
+    //     // Display countries that are UN members and that are in Asia
+
+    //     console.log(
+    //       result.filter((country) => {
+    //         return country.unMember == true && country.region == "Asia";
+    //       }),
+    //     );
+    
+    //     // Find the country with the lowest area
+    //     console.log(
+    //       result.reduce((min, country) => {
+    //         if (!min.area || country.area < min.area) {
+    //           return country;
+    //         }
+    //         return min;
+    //       }),
+    //     );
+    //     // Display countries that are NOT UN members and are in Europe
+    //     console.log(
+    //       result.filter((country) => {
+    //         return country.unMember == false && country.region == "Europe";
+    //       }),
+    //     );
+    //     // Display country name and area for each country
+    //     console.log(
+    //       result.map((country) => {
+    //         return {
+    //           name: country.name.common,
+    //           area: country.area,
+    //         };
+    //       }),
+    //     );
+    //     // Display country name along with number of languages spoken
+    //     console.log(
+    //       result.map((country) => {
+    //         return {
+    //           name: country.name.common,
+    //           area: country.area,
+    //         };
+    //       }),
+    //     );
+
+//     const swapped = Object.entries(obj).reduce((acc, [key, value]) => {
+//   acc[value] = key;
+//   return acc;
+// }, {});
+
+
+      });
+  </script>
+</html>
